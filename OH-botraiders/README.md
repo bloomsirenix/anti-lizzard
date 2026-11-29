@@ -33,6 +33,30 @@ Detection rule: reject/drop any registration POST whose name fields contain
 a name field. A ready-to-deploy Cloudflare Worker that returns **444** is in
 `cloudflare-worker-444.js`.
 
+## Attribution — the operator
+
+Every redirector funnels to one affiliate landing:
+
+```
+bot signup → * * * payload → go-bv.php redirector (cookie-gated, JS reload)
+          → fake "slots strategy" article → CTA → new2026.pro?promo=sucesso
+```
+
+| | |
+|---|---|
+| operator domain | `new2026.pro` |
+| registrar | Dynadot Inc |
+| registered | 2026-10-27 (one month before the flood — throwaway) |
+| nameservers | Cloudflare (riy a/hayes.ns.cloudflare.com) |
+| affiliate tag | `?promo=sucesso` |
+| vertical | casino / slots affiliate scam |
+| status | DNS dead as of 2026-11-29 — already burned |
+
+The go-bv.php redirectors are a two-stage filter: first hit sets `check=1`
+and reloads (kills dumb scrapers), second hit serves a fake gambling-advice
+article whose CTA links to `new2026.pro?promo=sucesso`. Four independent
+redirector hosts were verified to funnel to the same destination.
+
 ## Infrastructure
 
 Two layers in `spam_domains.csv` / `spam_domains.txt`:
